@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Expression from "@/component/Expression/Expression";
 import { Control } from "@/component/Control/Control";
+import { TextStep } from "@/components/text-step";
 
 export default function Home() {
   const [inputValue, setInputValue] = useState("");
@@ -47,6 +48,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <TextStep className="w-48" />
 
         <Expression />
       </div>
