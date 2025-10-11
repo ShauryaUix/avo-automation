@@ -1,103 +1,232 @@
-import Image from "next/image";
+'use client';
+
+import { WorkflowBuilder } from '@/components/WorkflowBuilder';
+
+// Sample data from the JSON - this would normally come from an API or props
+const sampleWorkflowData = {
+	id: '68e64d0c729fb1e8f27f220a',
+	name: 'Loops And Ifs',
+	appType: 'Web',
+	steps: [
+		{
+			id: '68e64d0c729fb1e8f27f220f',
+			type: 'if' as const,
+			label: 'If',
+			isConditional: true,
+			isDraggable: false,
+			children: [
+				{
+					id: '68e64d0c729fb1e8f27f2210',
+					type: 'action' as const,
+					label: 'Search',
+					action: 'setText',
+					elementId: '68761aad43a064a2ec179593',
+					elementName: 'Search',
+					args: ['|ProductName|'],
+					actionMeta: {
+						fields: [
+							{
+								name: 'element',
+								type: 'element',
+								required: true,
+							},
+							{
+								name: 'text_value',
+								type: 'text',
+								required: true,
+								placeholder: 'Enter value...',
+							},
+						],
+						outputFields: [],
+						tooltip: 'Set the text/string on the object specified in the input',
+						description: 'Set Text',
+					},
+					metadata: {
+						key: '1-2',
+						appType: 'Web',
+					},
+				},
+				{
+					id: '68e64d0c729fb1e8f27f2211',
+					type: 'if' as const,
+					label: 'If',
+					isConditional: true,
+					children: [
+						{
+							id: '68e64d0c729fb1e8f27f2212',
+							type: 'action' as const,
+							label: 'Calendar',
+							action: 'clickElement',
+							elementId: '68788591e0fde66f0d001de5',
+							elementName: 'Calendar',
+							args: [''],
+							actionMeta: {
+								fields: [
+									{
+										name: 'element',
+										type: 'element',
+										required: true,
+									},
+									{
+										name: 'timeout',
+										type: 'int',
+										required: true,
+									},
+								],
+								outputFields: [],
+								tooltip: 'Click on the element',
+								description: 'Click on Element',
+							},
+							metadata: {
+								key: '1-4',
+								appType: 'Web',
+							},
+						},
+						{
+							id: '68e64d0c729fb1e8f27f2213',
+							type: 'endIf' as const,
+							label: 'End If',
+							metadata: {
+								key: '1-5',
+								appType: 'Generic',
+							},
+						},
+					],
+					metadata: {
+						key: '1-3',
+						appType: 'Generic',
+					},
+				},
+			],
+			metadata: {
+				key: '1-1',
+				appType: 'Generic',
+			},
+		},
+		{
+			id: '68e64d0c729fb1e8f27f2216',
+			type: 'elseIf' as const,
+			label: 'Else If',
+			isConditional: true,
+			isDraggable: false,
+			children: [
+				{
+					id: '68e64d0c729fb1e8f27f2218',
+					type: 'loop' as const,
+					label: 'Start Loop',
+					condition: '',
+					children: [
+						{
+							id: '68e64d0c729fb1e8f27f2219',
+							type: 'action' as const,
+							label: 'Search',
+							action: 'setText',
+							elementId: '68761aad43a064a2ec179593',
+							elementName: 'Search',
+							args: [''],
+							actionMeta: {
+								fields: [
+									{
+										name: 'element',
+										type: 'element',
+										required: true,
+									},
+									{
+										name: 'text_value',
+										type: 'text',
+										required: true,
+										placeholder: 'Enter value...',
+									},
+								],
+								outputFields: [],
+								tooltip:
+									'Set the text/string on the object specified in the input',
+								description: 'Set Text',
+							},
+							metadata: {
+								key: '1-8',
+								appType: 'Web',
+							},
+						},
+						{
+							id: '68e64d0c729fb1e8f27f221a',
+							type: 'endLoop' as const,
+							label: 'End Loop',
+							metadata: {
+								key: '1-9',
+								appType: 'Generic',
+							},
+						},
+					],
+					metadata: {
+						key: '1-7',
+						appType: 'Generic',
+					},
+				},
+			],
+			metadata: {
+				key: '1-6',
+				appType: 'Generic',
+			},
+		},
+		{
+			id: '68e64d0c729fb1e8f27f221b',
+			type: 'endIf' as const,
+			label: 'End If',
+			metadata: {
+				key: '1-10',
+				appType: 'Generic',
+			},
+		},
+	],
+	actionsCatalog: {
+		settext: {
+			fields: [
+				{
+					name: 'element',
+					type: 'element',
+					required: true,
+				},
+				{
+					name: 'text_value',
+					type: 'text',
+					required: true,
+					placeholder: 'Enter value...',
+				},
+			],
+			outputFields: [],
+			tooltip: 'Set the text/string on the object specified in the input',
+			description: 'Set Text',
+		},
+		clickelement: {
+			fields: [
+				{
+					name: 'element',
+					type: 'element',
+					required: true,
+				},
+				{
+					name: 'timeout',
+					type: 'int',
+					required: true,
+				},
+			],
+			outputFields: [],
+			tooltip: 'Click on the element',
+			description: 'Click on Element',
+		},
+	},
+};
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+	return (
+		<div className="min-h-screen bg-gray-50">
+			<WorkflowBuilder
+				data={sampleWorkflowData}
+				onChange={(updatedData) => {
+					console.log('Workflow updated:', updatedData);
+				}}
+			/>
+		</div>
+	);
 }

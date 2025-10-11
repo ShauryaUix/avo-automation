@@ -7,7 +7,7 @@
 			"id": "68e64d0c729fb1e8f27f220f",
 			"type": "if",
 			"label": "If",
-			"condition": "",
+			"isConditional": true,
 			"isDraggable": false,
 			"children": [
 				{
@@ -46,7 +46,7 @@
 					"id": "68e64d0c729fb1e8f27f2211",
 					"type": "if",
 					"label": "If",
-					"condition": "",
+					"isConditional": true,
 					"children": [
 						{
 							"id": "68e64d0c729fb1e8f27f2212",
@@ -78,6 +78,16 @@
 								"key": "1-4",
 								"appType": "Web"
 							}
+						},
+						{
+							"id": "68e64d0c729fb1e8f27f2213",
+							"type": "endIf",
+							"label": "End If",
+							"order": 1,
+							"metadata": {
+								"key": "1-5",
+								"appType": "Generic"
+							}
 						}
 					],
 					"metadata": {
@@ -95,7 +105,7 @@
 			"id": "68e64d0c729fb1e8f27f2216",
 			"type": "elseIf",
 			"label": "Else If",
-			"condition": "",
+			"isConditional": true,
 			"isDraggable": false,
 			"children": [
 				{
@@ -136,6 +146,16 @@
 								"key": "1-8",
 								"appType": "Web"
 							}
+						},
+						{
+							"id": "68e64d0c729fb1e8f27f221a",
+							"type": "endLoop",
+							"label": "End Loop",
+							"order": 1,
+							"metadata": {
+								"key": "1-9",
+								"appType": "Generic"
+							}
 						}
 					],
 					"metadata": {
@@ -146,6 +166,16 @@
 			],
 			"metadata": {
 				"key": "1-6",
+				"appType": "Generic"
+			}
+		},
+		{
+			"id": "68e64d0c729fb1e8f27f221b",
+			"type": "endIf",
+			"label": "End If",
+			"order": 2,
+			"metadata": {
+				"key": "1-10",
 				"appType": "Generic"
 			}
 		}
