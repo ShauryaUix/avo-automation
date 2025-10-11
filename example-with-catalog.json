@@ -8,7 +8,7 @@
 			"type": "if",
 			"label": "If",
 			"condition": "",
-			"order": 0,
+			"isDraggable": false,
 			"children": [
 				{
 					"id": "68e64d0c729fb1e8f27f2210",
@@ -47,7 +47,6 @@
 					"type": "if",
 					"label": "If",
 					"condition": "",
-					"order": 1,
 					"children": [
 						{
 							"id": "68e64d0c729fb1e8f27f2212",
@@ -97,7 +96,7 @@
 			"type": "elseIf",
 			"label": "Else If",
 			"condition": "",
-			"order": 1,
+			"isDraggable": false,
 			"children": [
 				{
 					"id": "68e64d0c729fb1e8f27f2218",
