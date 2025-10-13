@@ -6,19 +6,6 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
 // Types
-enum TextStepMode {
-	DEFAULT = 'default',
-	EDITING = 'editing',
-	COMMITTED = 'committed',
-}
-
-interface TextStepStyles {
-	base: string;
-	set: string;
-	hover: string;
-	default: string;
-}
-
 interface TextStepProps {
 	value?: string;
 	placeholder?: string;
@@ -30,36 +17,9 @@ interface TextStepProps {
 	type?: string;
 }
 
-// Constants
-const DEFAULT_STYLES: TextStepStyles = {
-	base: 'w-full h-9 px-3 py-1 pr-10 rounded-md border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 text-base',
-	set: 'border-transparent bg-transparent text-[#605BFF] cursor-pointer hover:border-gray-300',
-	hover: 'border-gray-400 bg-white text-gray-900',
-	default: 'border-gray-200 bg-white text-gray-500',
-};
-
-// Utility functions
-const getStateStyles = (
-	mode: TextStepMode,
-	isHovered: boolean,
-	styles: TextStepStyles = DEFAULT_STYLES
-): string => {
-	const { base, set, hover, default: defaultStyle } = styles;
-
-	if (mode === TextStepMode.COMMITTED) {
-		return `${base} ${set}`;
-	}
-
-	if (isHovered || mode === TextStepMode.EDITING) {
-		return `${base} ${hover}`;
-	}
-
-	return `${base} ${defaultStyle}`;
-};
-
 // Components
 const TextStepIcon = ({
-	icon = <WandSparkles className="text-gray-400" />,
+	icon = <WandSparkles className="text-gray-400 w-4 h-4" />,
 	show = true,
 }: {
 	icon?: ReactNode;
@@ -86,12 +46,7 @@ export function TextStep({
 	type = 'text',
 }: TextStepProps) {
 	const [inputValue, setInputValue] = useState(value);
-	const [isHovered, setIsHovered] = useState(false);
-	const [mode, setMode] = useState<TextStepMode>(
-		value && value.trim() !== '' ? TextStepMode.COMMITTED : TextStepMode.DEFAULT
-	);
-
-	const inputStyles = getStateStyles(mode, isHovered);
+	const [isActive, setIsActive] = useState(false);
 
 	const handleChange = (newValue: string) => {
 		setInputValue(newValue);
@@ -101,78 +56,59 @@ export function TextStep({
 	const handleKeyDown = (e: React.KeyboardEvent) => {
 		if (e.key === 'Enter') {
 			e.preventDefault();
-			setMode(TextStepMode.COMMITTED);
+			setIsActive(false);
 		}
 		if (e.key === 'Escape') {
 			e.preventDefault();
-			setMode(TextStepMode.DEFAULT);
+			setIsActive(false);
 		}
-	};
-
-	const handleMouseEnter = () => {
-		if (!disabled) {
-			setIsHovered(true);
-		}
-	};
-
-	const handleMouseLeave = () => {
-		setIsHovered(false);
 	};
 
 	const handleDoubleClick = (e: React.MouseEvent) => {
 		e.preventDefault();
-		if (mode === TextStepMode.COMMITTED) {
-			setMode(TextStepMode.EDITING);
+		if (!disabled) {
+			setIsActive(true);
 		}
 	};
 
 	const handleBlur = () => {
-		setMode(TextStepMode.DEFAULT);
+		setIsActive(false);
 	};
 
-	const handleKeyDownCommitted = (e: React.KeyboardEvent) => {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			setMode(TextStepMode.EDITING);
+	const handleFocus = () => {
+		if (!disabled) {
+			setIsActive(true);
 		}
 	};
 
+	// Base styles that remain consistent to prevent UI shift
+	const baseStyles =
+		'w-full h-9 px-3 py-1 pr-10 rounded-md text-base transition-all duration-200';
+
+	// Conditional styles based on active state
+	const conditionalStyles = isActive
+		? 'border-gray-400 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50'
+		: 'border-transparent bg-transparent text-[#605BFF] cursor-pointer hover:border-gray-300 shadow-none';
+
 	return (
 		<div className={cn('relative', className)}>
-			{mode === TextStepMode.COMMITTED ? (
-				<button
-					type="button"
-					onDoubleClick={handleDoubleClick}
-					onKeyDown={handleKeyDownCommitted}
-					onMouseEnter={handleMouseEnter}
-					onMouseLeave={handleMouseLeave}
-					className={cn(inputStyles, 'text-left')}
-					style={{ minHeight: '36px' }}
-				>
-					{inputValue}
-				</button>
-			) : (
-				<>
-					<Input
-						type={type}
-						value={inputValue}
-						placeholder={placeholder}
-						disabled={disabled}
-						onChange={(e) => handleChange(e.target.value)}
-						onKeyDown={handleKeyDown}
-						onBlur={handleBlur}
-						onMouseEnter={handleMouseEnter}
-						onMouseLeave={handleMouseLeave}
-						className={cn(inputStyles)}
-						autoFocus={mode === TextStepMode.EDITING}
-						onDoubleClick={handleDoubleClick}
-					/>
-					<TextStepIcon
-						icon={icon}
-						show={showIcon}
-					/>
-				</>
-			)}
+			<Input
+				type={type}
+				value={inputValue}
+				placeholder={placeholder}
+				disabled={disabled}
+				onChange={(e) => handleChange(e.target.value)}
+				onKeyDown={handleKeyDown}
+				onBlur={handleBlur}
+				onFocus={handleFocus}
+				onDoubleClick={handleDoubleClick}
+				className={cn(baseStyles, conditionalStyles)}
+				readOnly={!isActive}
+			/>
+			<TextStepIcon
+				icon={icon}
+				show={showIcon && isActive}
+			/>
 		</div>
 	);
 }

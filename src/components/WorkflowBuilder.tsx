@@ -1,15 +1,15 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
-import { type FC, type KeyboardEvent, useState } from 'react';
+import { type FC, useState } from 'react';
+import { Action } from '@/component/action/action';
+import { Control } from '@/component/Control/Control';
+import Expression from '@/component/Expression/Expression';
 import { TextStep } from '@/component/text-step/text-step';
-import { Dropdown } from '@/components/ui/dropdown';
-import { cn } from '@/lib/utils';
 
 // Types for the workflow structure
 interface WorkflowStep {
 	id: string;
-	type: 'action' | 'if' | 'elseIf' | 'else' | 'loop' | 'endIf' | 'endLoop';
+	type: 'action' | 'if' | 'else' | 'loop' | 'endIf' | 'endLoop';
 	label: string;
 	action?: string;
 	elementId?: string;
@@ -76,103 +76,60 @@ const IfBlock: FC<{
 	depth: number;
 	onUpdate: (step: WorkflowStep) => void;
 }> = ({ step, depth, onUpdate }) => {
-	const [isExpanded, setIsExpanded] = useState(true);
-
-	const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			setIsExpanded(!isExpanded);
-		}
-	};
-
 	return (
 		<div className="mb-2">
-			<button
-				type="button"
-				className="flex items-center gap-2 py-2 px-3 bg-blue-50 border border-blue-200 rounded-md cursor-pointer hover:bg-blue-100 w-full text-left"
-				onClick={() => setIsExpanded(!isExpanded)}
-				onKeyDown={handleKeyDown}
-			>
-				<ChevronDown
-					className={cn(
-						'w-4 h-4 transition-transform',
-						!isExpanded && '-rotate-90'
-					)}
-				/>
-				<span className="text-blue-700 font-medium">If</span>
-				<button
-					type="button"
-					className="ml-2 px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded border border-blue-300 hover:bg-blue-200"
-					onClick={(e) => {
-						e.stopPropagation();
-						// Handle add condition logic here
-					}}
-				>
-					Add condition...
-				</button>
-			</button>
+			<div className="flex items-center gap-2 py-2 px-3 w-full">
+				<span className="bg-[#DFDEFF] font-medium p-2 text-[#7F7BFF] border rounded-sm">
+					If
+				</span>
+				<Expression />
+			</div>
 
-			{isExpanded && (
-				<div className="ml-6 mt-2 border-l-2 border-blue-200 pl-4">
-					{step.children?.map((child, index) => (
-						<WorkflowStepRenderer
-							key={child.id}
-							step={child}
-							depth={depth + 1}
-							onUpdate={(updatedChild) => {
-								const updatedChildren = [...(step.children || [])];
-								updatedChildren[index] = updatedChild;
-								onUpdate({ ...step, children: updatedChildren });
-							}}
-						/>
-					))}
-				</div>
-			)}
+			<div className="ml-6 mt-2 border-l-2 border-dashed border-[#7F7BFF] pl-4">
+				{step.children?.map((child, index) => (
+					<WorkflowStepRenderer
+						key={child.id}
+						step={child}
+						depth={depth + 1}
+						onUpdate={(updatedChild) => {
+							const updatedChildren = [...(step.children || [])];
+							updatedChildren[index] = updatedChild;
+							onUpdate({ ...step, children: updatedChildren });
+						}}
+					/>
+				))}
+			</div>
 		</div>
 	);
 };
 
-const ElseIfBlock: FC<{
+const ElseBlock: FC<{
 	step: WorkflowStep;
 	depth: number;
 	onUpdate: (step: WorkflowStep) => void;
 }> = ({ step, depth, onUpdate }) => {
-	const [isExpanded, setIsExpanded] = useState(true);
-
-	const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			setIsExpanded(!isExpanded);
-		}
-	};
-
 	return (
 		<div className="mb-2">
-			<button
-				type="button"
-				className="flex items-center gap-2 py-2 px-3 bg-purple-50 border border-purple-200 rounded-md cursor-pointer hover:bg-purple-100 w-full text-left"
-				onClick={() => setIsExpanded(!isExpanded)}
-				onKeyDown={handleKeyDown}
-			>
-				<span className="text-purple-700 font-medium">Else If</span>
-			</button>
+			<div className="flex items-center gap-2 py-2 px-3 w-full">
+				<span className="bg-[#DFDEFF] font-medium p-2 text-[#7F7BFF] border rounded-sm">
+					Else
+				</span>
+			</div>
 
-			{isExpanded && (
-				<div className="ml-6 mt-2 border-l-2 border-purple-200 pl-4">
-					{step.children?.map((child, index) => (
-						<WorkflowStepRenderer
-							key={child.id}
-							step={child}
-							depth={depth + 1}
-							onUpdate={(updatedChild) => {
-								const updatedChildren = [...(step.children || [])];
-								updatedChildren[index] = updatedChild;
-								onUpdate({ ...step, children: updatedChildren });
-							}}
-						/>
-					))}
-				</div>
-			)}
+			<div className="ml-6 mt-2 border-l-2 border-dashed border-[#7F7BFF] pl-4">
+				{step.children?.map((child, index) => (
+					<WorkflowStepRenderer
+						key={child.id}
+						step={child}
+						depth={depth + 1}
+						onUpdate={(updatedChild) => {
+							const updatedChildren = [...(step.children || [])];
+							updatedChildren[index] = updatedChild;
+							onUpdate({ ...step, children: updatedChildren });
+						}}
+					/>
+				))}
+			</div>
 		</div>
 	);
 };
@@ -182,52 +139,39 @@ const LoopBlock: FC<{
 	depth: number;
 	onUpdate: (step: WorkflowStep) => void;
 }> = ({ step, depth, onUpdate }) => {
-	const [isExpanded, setIsExpanded] = useState(true);
+	// Filter out endLoop from children as it will be rendered at the same level
+	const childrenWithoutEndLoop =
+		step.children?.filter((child) => child.type !== 'endLoop') || [];
 
-	const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			setIsExpanded(!isExpanded);
-		}
-	};
+	// Find the endLoop step from children
+	const endLoopStep = step.children?.find((child) => child.type === 'endLoop');
 
 	return (
 		<div className="mb-2">
-			<button
-				type="button"
-				className="flex items-center gap-2 py-2 px-3 bg-green-50 border border-green-200 rounded-md cursor-pointer hover:bg-green-100 w-full text-left"
-				onClick={() => setIsExpanded(!isExpanded)}
-				onKeyDown={handleKeyDown}
-			>
-				<span className="text-green-700 font-medium">Loop</span>
-				<button
-					type="button"
-					className="ml-2 px-2 py-1 text-xs bg-green-100 text-green-700 rounded border border-green-300 hover:bg-green-200"
-					onClick={(e) => {
-						e.stopPropagation();
-						// Handle add condition logic here
-					}}
-				>
-					Add condition...
-				</button>
-			</button>
+			<div className="flex items-center gap-2 py-2 px-3 w-full">
+				<span className="bg-[#DFDEFF] font-medium p-2 text-[#7F7BFF] border rounded-sm">
+					Loop
+				</span>
+				<Expression />
+			</div>
 
-			{isExpanded && (
-				<div className="ml-6 mt-2 border-l-2 border-green-200 pl-4">
-					{step.children?.map((child, index) => (
-						<WorkflowStepRenderer
-							key={child.id}
-							step={child}
-							depth={depth + 1}
-							onUpdate={(updatedChild) => {
-								const updatedChildren = [...(step.children || [])];
-								updatedChildren[index] = updatedChild;
-								onUpdate({ ...step, children: updatedChildren });
-							}}
-						/>
-					))}
-				</div>
-			)}
+			<div className="ml-6 mt-2 border-l-2 border-dashed border-[#7F7BFF] pl-4">
+				{childrenWithoutEndLoop.map((child, index) => (
+					<WorkflowStepRenderer
+						key={child.id}
+						step={child}
+						depth={depth + 1}
+						onUpdate={(updatedChild) => {
+							const updatedChildren = [...(step.children || [])];
+							updatedChildren[index] = updatedChild;
+							onUpdate({ ...step, children: updatedChildren });
+						}}
+					/>
+				))}
+			</div>
+
+			{/* Render End Loop from JSON data at same level as Loop block */}
+			{endLoopStep && <EndLoopBlock step={endLoopStep} />}
 		</div>
 	);
 };
@@ -244,64 +188,84 @@ const ActionBlock: FC<{
 		onUpdate({ ...step, args: updatedArgs });
 	};
 
+	const renderFieldInput = (
+		field: {
+			name: string;
+			type: string;
+			placeholder?: string;
+			required?: boolean;
+		},
+		index: number
+	) => {
+		const fieldValue = step.args?.[index] || '';
+		return (
+			<div className="flex items-center gap-1">
+				<span className="text-sm font-medium text-gray-700 w-fit">
+					{field.name}
+				</span>
+				<TextStep
+					key={field.name}
+					value={fieldValue}
+					placeholder={field.placeholder || `Enter ${field.name}...`}
+					onChange={(value) => handleArgChange(index, value)}
+					className="min-w-[120px]"
+				/>
+			</div>
+		);
+	};
+
+	const renderElementName = (elementName: string) => {
+		switch (step.action) {
+			case 'setText':
+				return (
+					<Control
+						variant="input"
+						label={step.elementName || 'Element'}
+						value={elementName}
+						onChange={(value) => {
+							onUpdate({ ...step, elementName: value });
+						}}
+						className="min-w-[100px] text-sm"
+					/>
+				);
+			case 'clickElement':
+				return (
+					<Control
+						variant="button"
+						label={step.elementName || 'Element'}
+						onClick={() => {
+							onUpdate({ ...step, elementName: elementName });
+						}}
+						className="min-w-[100px] text-sm"
+					/>
+				);
+		}
+	};
+
 	return (
-		<div className="mb-2 p-3 bg-gray-50 border border-gray-200 rounded-md">
-			<div className="flex items-center gap-3">
-				<div className="flex items-center gap-2">
-					{step.action === 'clickElement' ? (
-						<>
-							<span className="text-sm font-medium">Click on Element</span>
-							<Dropdown
-								options={[{ value: 'calendar', label: 'Calendar', icon: '📅' }]}
-								value="calendar"
-								onSelect={() => {}}
-								buttonClassName="min-w-[100px] text-sm"
-							/>
-						</>
-					) : (
-						<>
-							<span className="text-sm font-medium">
-								{step.action === 'setText' ? 'Set Text' : step.label}
-							</span>
-							<span className="text-xs text-gray-500">on</span>
+		<div className="mb-2 p-1 px-1.5 bg-white border rounded-sm">
+			<div className="flex items-center gap-3 w-full">
+				{/* Action Selector - Full Width */}
+				<Action
+					value={step.action || ''}
+					onValueChange={(value) => {
+						onUpdate({ ...step, action: value });
+					}}
+					className="w-fit"
+				/>
 
-							{/* Element selector */}
-							<Dropdown
-								options={[{ value: 'search', label: 'Search', icon: '🔍' }]}
-								value="search"
-								onSelect={() => {}}
-								buttonClassName="min-w-[100px] text-sm"
-							/>
+				{/* Element Name Control */}
+				{renderElementName(step.elementName || '')}
 
-							<span className="text-xs text-gray-500">to</span>
-
-							{/* Value input */}
-							<div className="min-w-[120px]">
-								{step.action === 'setText' ? (
-									<Dropdown
-										options={[
-											{
-												value: 'productname',
-												label: 'ProductName',
-												icon: '🏷️',
-											},
-										]}
-										value="productname"
-										onSelect={() => {}}
-										buttonClassName="bg-orange-100 border-orange-300 text-orange-700 text-sm"
-									/>
-								) : (
-									<TextStep
-										value={step.args?.[0] || ''}
-										placeholder="Enter value..."
-										onChange={(value) => handleArgChange(0, value)}
-										className="text-sm"
-									/>
-								)}
-							</div>
-						</>
-					)}
-				</div>
+				{/* Dynamic Fields based on actionMeta */}
+				{step.actionMeta?.fields?.map((field, index) => (
+					<div
+						key={field.name}
+						className="flex-shrink-0"
+					>
+						{renderFieldInput(field, index)}
+					</div>
+				))}
 			</div>
 		</div>
 	);
@@ -312,7 +276,13 @@ const EndIfBlock: FC<{
 	step: WorkflowStep;
 }> = ({ step }) => {
 	return (
-		<div className="mt-2 text-sm text-blue-600 font-medium">{step.label}</div>
+		<div className="mb-2">
+			<div className="flex items-center gap-2 py-2 px-3 w-full">
+				<span className="bg-[#DFDEFF] font-medium p-2 text-[#7F7BFF] border rounded-sm">
+					{step.label}
+				</span>
+			</div>
+		</div>
 	);
 };
 
@@ -320,7 +290,13 @@ const EndLoopBlock: FC<{
 	step: WorkflowStep;
 }> = ({ step }) => {
 	return (
-		<div className="mt-2 text-sm text-green-600 font-medium">{step.label}</div>
+		<div className="mb-2">
+			<div className="flex items-center gap-2 py-2 px-3 w-full">
+				<span className="bg-[#DFDEFF] font-medium p-2 text-[#7F7BFF] border rounded-sm">
+					{step.label}
+				</span>
+			</div>
+		</div>
 	);
 };
 
@@ -339,9 +315,9 @@ const WorkflowStepRenderer: FC<{
 					onUpdate={onUpdate}
 				/>
 			);
-		case 'elseIf':
+		case 'else':
 			return (
-				<ElseIfBlock
+				<ElseBlock
 					step={step}
 					depth={depth}
 					onUpdate={onUpdate}
@@ -409,7 +385,7 @@ export const WorkflowBuilder: FC<WorkflowBuilderProps> = ({
 
 			{/* Workflow Steps */}
 			<div className="space-y-2">
-				{workflowData.steps.map((step, index) => (
+				{workflowData.steps.map((step: WorkflowStep, index: number) => (
 					<WorkflowStepRenderer
 						key={step.id}
 						step={step}

@@ -22,7 +22,7 @@ const sampleWorkflowData = {
 					action: 'setText',
 					elementId: '68761aad43a064a2ec179593',
 					elementName: 'Search',
-					args: ['|ProductName|'],
+					args: ['name'],
 					actionMeta: {
 						fields: [
 							{
@@ -82,21 +82,21 @@ const sampleWorkflowData = {
 								appType: 'Web',
 							},
 						},
-						{
-							id: '68e64d0c729fb1e8f27f2213',
-							type: 'endIf' as const,
-							label: 'End If',
-							metadata: {
-								key: '1-5',
-								appType: 'Generic',
-							},
-						},
 					],
 					metadata: {
 						key: '1-3',
 						appType: 'Generic',
 					},
 				},
+        {
+          id: '68e64d0c729fb1e8f27f2213',
+          type: 'endIf' as const,
+          label: 'End If',
+          metadata: {
+            key: '1-5',
+            appType: 'Generic',
+          },
+        }
 			],
 			metadata: {
 				key: '1-1',
@@ -105,8 +105,8 @@ const sampleWorkflowData = {
 		},
 		{
 			id: '68e64d0c729fb1e8f27f2216',
-			type: 'elseIf' as const,
-			label: 'Else If',
+			type: 'else' as const,
+			label: 'Else',
 			isConditional: true,
 			isDraggable: false,
 			children: [
@@ -128,7 +128,7 @@ const sampleWorkflowData = {
 								fields: [
 									{
 										name: 'element',
-										type: 'element',
+										type: 'text',
 										required: true,
 									},
 									{
@@ -184,7 +184,7 @@ const sampleWorkflowData = {
 			fields: [
 				{
 					name: 'element',
-					type: 'element',
+					type: 'text',
 					required: true,
 				},
 				{
@@ -202,7 +202,7 @@ const sampleWorkflowData = {
 			fields: [
 				{
 					name: 'element',
-					type: 'element',
+					type: 'text',
 					required: true,
 				},
 				{
@@ -220,7 +220,7 @@ const sampleWorkflowData = {
 
 export default function Home() {
 	return (
-		<div className="min-h-screen bg-gray-50">
+		<div className="min-h-screen bg-[#D4DBE4]">
 			<WorkflowBuilder
 				data={sampleWorkflowData}
 				onChange={(updatedData) => {
