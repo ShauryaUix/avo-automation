@@ -169,7 +169,7 @@ export function TextStep({
 					/>
 					<TextStepIcon
 						icon={icon}
-						show={showIcon && mode !== TextStepMode.COMMITTED}
+						show={showIcon}
 					/>
 				</>
 			)}
