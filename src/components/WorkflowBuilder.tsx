@@ -105,7 +105,7 @@ const IfBlock: FC<{
 							child.type !== 'if' &&
 							child.type !== 'else' &&
 							child.type !== 'loop' && (
-								<div className="flex justify-center mt-2">
+								<div className="flex justify-center p-2">
 									<button
 										type="button"
 										onClick={() => {
@@ -124,7 +124,7 @@ const IfBlock: FC<{
 											updatedChildren.splice(index + 1, 0, newChild);
 											onUpdate({ ...step, children: updatedChildren });
 										}}
-										className="flex items-center justify-center w-8 h-8 text-[#7F7BFF] hover:bg-[#F0F0FF] rounded-full transition-all"
+										className="flex items-center justify-center w-3 h-3 text-[#7F7BFF] hover:bg-[#F0F0FF] rounded-full border border-[#7F7BFF] transition-all cursor-pointer"
 										aria-label="Add child"
 									>
 										<Plus size={16} />
@@ -209,7 +209,7 @@ const LoopBlock: FC<{
 							child.type !== 'if' &&
 							child.type !== 'else' &&
 							child.type !== 'loop' && (
-								<div className="flex justify-center mt-2">
+								<div className="flex justify-center p-2">
 									<button
 										type="button"
 										onClick={() => {
@@ -228,7 +228,7 @@ const LoopBlock: FC<{
 											updatedChildren.splice(index + 1, 0, newChild);
 											onUpdate({ ...step, children: updatedChildren });
 										}}
-										className="flex items-center justify-center w-8 h-8 text-[#7F7BFF] hover:bg-[#F0F0FF] rounded-full transition-all"
+										className="flex items-center justify-center w-3 h-3 text-[#7F7BFF] hover:bg-[#F0F0FF] rounded-full border border-[#7F7BFF] transition-all cursor-pointer"
 										aria-label="Add child"
 									>
 										<Plus size={16} />
