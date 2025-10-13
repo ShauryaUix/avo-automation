@@ -1,5 +1,6 @@
 'use client';
 
+import { Plus } from 'lucide-react';
 import { type FC, useState } from 'react';
 import { Action } from '@/component/action/action';
 import { Control } from '@/component/Control/Control';
@@ -87,16 +88,50 @@ const IfBlock: FC<{
 
 			<div className="ml-6 mt-2 border-l-2 border-dashed border-[#7F7BFF] pl-4">
 				{step.children?.map((child, index) => (
-					<WorkflowStepRenderer
-						key={child.id}
-						step={child}
-						depth={depth + 1}
-						onUpdate={(updatedChild) => {
-							const updatedChildren = [...(step.children || [])];
-							updatedChildren[index] = updatedChild;
-							onUpdate({ ...step, children: updatedChildren });
-						}}
-					/>
+					<div key={child.id}>
+						<WorkflowStepRenderer
+							step={child}
+							depth={depth + 1}
+							onUpdate={(updatedChild) => {
+								const updatedChildren = [...(step.children || [])];
+								updatedChildren[index] = updatedChild;
+								onUpdate({ ...step, children: updatedChildren });
+							}}
+						/>
+
+						{/* Add Child Button - Show after each non-control-flow block */}
+						{child.type !== 'endIf' &&
+							child.type !== 'endLoop' &&
+							child.type !== 'if' &&
+							child.type !== 'else' &&
+							child.type !== 'loop' && (
+								<div className="flex justify-center mt-2">
+									<button
+										type="button"
+										onClick={() => {
+											const newChild: WorkflowStep = {
+												id: `new-child-${Date.now()}`,
+												type: 'action',
+												label: 'New Action',
+												action: 'setText',
+												args: [''],
+												metadata: {
+													key: `new-${Date.now()}`,
+													appType: 'Web',
+												},
+											};
+											const updatedChildren = [...(step.children || [])];
+											updatedChildren.splice(index + 1, 0, newChild);
+											onUpdate({ ...step, children: updatedChildren });
+										}}
+										className="flex items-center justify-center w-8 h-8 text-[#7F7BFF] hover:bg-[#F0F0FF] rounded-full transition-all"
+										aria-label="Add child"
+									>
+										<Plus size={16} />
+									</button>
+								</div>
+							)}
+					</div>
 				))}
 			</div>
 		</div>
@@ -157,16 +192,50 @@ const LoopBlock: FC<{
 
 			<div className="ml-6 mt-2 border-l-2 border-dashed border-[#7F7BFF] pl-4">
 				{childrenWithoutEndLoop.map((child, index) => (
-					<WorkflowStepRenderer
-						key={child.id}
-						step={child}
-						depth={depth + 1}
-						onUpdate={(updatedChild) => {
-							const updatedChildren = [...(step.children || [])];
-							updatedChildren[index] = updatedChild;
-							onUpdate({ ...step, children: updatedChildren });
-						}}
-					/>
+					<div key={child.id}>
+						<WorkflowStepRenderer
+							step={child}
+							depth={depth + 1}
+							onUpdate={(updatedChild) => {
+								const updatedChildren = [...(step.children || [])];
+								updatedChildren[index] = updatedChild;
+								onUpdate({ ...step, children: updatedChildren });
+							}}
+						/>
+
+						{/* Add Child Button - Show after each non-control-flow block */}
+						{child.type !== 'endIf' &&
+							child.type !== 'endLoop' &&
+							child.type !== 'if' &&
+							child.type !== 'else' &&
+							child.type !== 'loop' && (
+								<div className="flex justify-center mt-2">
+									<button
+										type="button"
+										onClick={() => {
+											const newChild: WorkflowStep = {
+												id: `new-child-${Date.now()}`,
+												type: 'action',
+												label: 'New Action',
+												action: 'setText',
+												args: [''],
+												metadata: {
+													key: `new-${Date.now()}`,
+													appType: 'Web',
+												},
+											};
+											const updatedChildren = [...(step.children || [])];
+											updatedChildren.splice(index + 1, 0, newChild);
+											onUpdate({ ...step, children: updatedChildren });
+										}}
+										className="flex items-center justify-center w-8 h-8 text-[#7F7BFF] hover:bg-[#F0F0FF] rounded-full transition-all"
+										aria-label="Add child"
+									>
+										<Plus size={16} />
+									</button>
+								</div>
+							)}
+					</div>
 				))}
 			</div>
 

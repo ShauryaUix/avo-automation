@@ -82,21 +82,51 @@ const sampleWorkflowData = {
 								appType: 'Web',
 							},
 						},
+						{
+							id: '68e64d0c729fb1e8f27f2212',
+							type: 'action' as const,
+							label: 'Calendar',
+							action: 'clickElement',
+							elementId: '68788591e0fde66f0d001de5',
+							elementName: 'Calendar',
+							args: [''],
+							actionMeta: {
+								fields: [
+									{
+										name: 'element',
+										type: 'element',
+										required: true,
+									},
+									{
+										name: 'timeout',
+										type: 'int',
+										required: true,
+									},
+								],
+								outputFields: [],
+								tooltip: 'Click on the element',
+								description: 'Click on Element',
+							},
+							metadata: {
+								key: '1-4',
+								appType: 'Web',
+							},
+						},
 					],
 					metadata: {
 						key: '1-3',
 						appType: 'Generic',
 					},
 				},
-        {
-          id: '68e64d0c729fb1e8f27f2213',
-          type: 'endIf' as const,
-          label: 'End If',
-          metadata: {
-            key: '1-5',
-            appType: 'Generic',
-          },
-        }
+				{
+					id: '68e64d0c729fb1e8f27f2213',
+					type: 'endIf' as const,
+					label: 'End If',
+					metadata: {
+						key: '1-5',
+						appType: 'Generic',
+					},
+				},
 			],
 			metadata: {
 				key: '1-1',
